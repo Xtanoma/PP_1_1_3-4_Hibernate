@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+    "-//Hibernate/Hibernate Configuration DTD//EN"
+    "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+  <session-factory>
+
+<!--    Подключение к БД-->
+    <property name="connection.url"/>
+    <property name="connection.driver_class"/>
+
+    <!-- <property name="hibernate.connction.url">-->
+    <!-- <property name="connection.username"/> -->
+    <!-- <property name="connection.password"/> -->
+
+<!--     DB schema will be updated if needed -->
+    <property name="hibernate.hbm2ddl.auto">update</property>
+    <property name="hibernate.show_sql">true</property>
+    <property name="hibernate.format_sql">true</property>
+    <property name="hibernate.highlight_sql">true</property>
+    <property name="hibernate.physical_naming_strategy">
+      org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    </property>
+
+<!--    Entity Mapping-->
+    <mapping class="jm.task.core.jdbc.model.User"/>
+
+  </session-factory>
+</hibernate-configuration>
