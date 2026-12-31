@@ -2,16 +2,12 @@ import jm.task.core.jdbc.model.User;
 import jm.task.core.jdbc.service.UserService;
 import jm.task.core.jdbc.service.UserServiceImpl;
 import jm.task.core.jdbc.util.Util;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.junit.Assert;
 import org.junit.Test;
-
-
-import java.sql.Connection;
-import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.List;
-
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
 
 public class UserServiceTest {
     private final UserService userService = new UserServiceImpl();
@@ -21,13 +17,23 @@ public class UserServiceTest {
     private final byte testAge = 5;
 
     // Тестовый метод для проверки коннекта
-//    @Test
-//    public void getJdbcConnection() throws SQLException {
-//        try(Connection connection = Util.getConnection()) {
-//            assertTrue(connection.isValid(1));
-//            assertFalse(connection.isClosed());
-//        }
-//    }
+    @Test
+    public void getJdbcConnection() {
+        SessionFactory sessionFactory = Util.getSessionFactory();
+
+        try (Session session = sessionFactory.openSession()) {
+            // Извлекаем JDBC Connection из Session и выполняем проверочный запрос
+            session.doWork(connection -> {
+                try (Statement stmt = connection.createStatement()) {
+                    stmt.execute("SELECT 1");
+                }
+            });
+            System.out.println("Соединение с БД установлено!");
+        } catch (Exception e) {
+            System.err.println("Соединение отсутствует: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
 
     @Test
     public void dropUsersTable() {

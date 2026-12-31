@@ -1,9 +1,6 @@
 package jm.task.core.jdbc.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 // Это старые импорты для хибера старше версии 7.0.0
 //import javax.persistence.Column;
@@ -15,15 +12,16 @@ import jakarta.persistence.Table;
 @Table(name = "users") // Задаём название таблицы для сущностей
 public class User {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, unique = true, length = 128)
     private String name;
 
-    @Column
+    @Column //FIXME - дописать
     private String lastName;
 
-    @Column
+    @Column //FIXME - дописать
     private Byte age;
 
     public User() {

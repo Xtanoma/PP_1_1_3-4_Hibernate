@@ -88,7 +88,7 @@ public class UserDaoHibernateImpl implements UserDao {
         try (Session session = sessionFactory.openSession()) {
             Transaction tx = session.beginTransaction();
             try {
-                session.createMutationQuery("DELETE FROM User");
+                session.createMutationQuery("DELETE FROM User").executeUpdate();
                 tx.commit();
             } catch (Exception e) {
                 if (tx.isActive()) {
