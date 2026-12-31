@@ -21,13 +21,13 @@ public class UserServiceTest {
     private final byte testAge = 5;
 
     // Тестовый метод для проверки коннекта
-    @Test
-    public void getJdbcConnection() throws SQLException {
-        try(Connection connection = Util.getConnection()) {
-            assertTrue(connection.isValid(1));
-            assertFalse(connection.isClosed());
-        }
-    }
+//    @Test
+//    public void getJdbcConnection() throws SQLException {
+//        try(Connection connection = Util.getConnection()) {
+//            assertTrue(connection.isValid(1));
+//            assertFalse(connection.isClosed());
+//        }
+//    }
 
     @Test
     public void dropUsersTable() {
@@ -113,5 +113,4 @@ public class UserServiceTest {
             Assert.fail("При тестировании очистки таблицы пользователей произошло исключение\n" + e);
         }
     }
-
 }

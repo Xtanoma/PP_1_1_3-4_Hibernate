@@ -1,17 +1,23 @@
 package jm.task.core.jdbc.model;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+// Это старые импорты для хибера старше версии 7.0.0
+//import javax.persistence.Column;
+//import javax.persistence.Entity;
+//import javax.persistence.Id;
+//import javax.persistence.Table;
 
 @Entity
-@Table
+@Table(name = "users") // Задаём название таблицы для сущностей
 public class User {
     @Id
     private Long id;
 
-    @Column
+    @Column(nullable = false, unique = true, length = 128)
     private String name;
 
     @Column
