@@ -8,7 +8,7 @@
 <!--    Подключение к БД-->
     <property name="connection.url"/>
     <property name="connection.driver_class"/>
-
+      <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
     <!-- <property name="hibernate.connction.url">-->
     <!-- <property name="connection.username"/> -->
     <!-- <property name="connection.password"/> -->

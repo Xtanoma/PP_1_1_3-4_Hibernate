@@ -27,6 +27,5 @@ public class Main {
 
         // 5. Удаление таблицы
         userService.dropUsersTable();
-
     }
 }

@@ -15,7 +15,7 @@ public class Util {
 
         cfg.setProperty("hibernate.connection.url", PropertiesUtil.get("db.url"));
         cfg.setProperty("hibernate.connection.username", PropertiesUtil.get("db.username"));
-        cfg.setProperty("hibernate.configuration.password", PropertiesUtil.get("db.password"));
+        cfg.setProperty("hibernate.connection.password", PropertiesUtil.get("db.password"));
 
         cfg.addAnnotatedClass(User.class);
 
