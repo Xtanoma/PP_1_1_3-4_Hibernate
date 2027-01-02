@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 
 @Entity
-@Table(name = "users") // Задаём название таблицы для сущностей
+@Table(name = "users_app") // Задаём название таблицы для сущностей
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

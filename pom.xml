@@ -53,6 +53,7 @@
             <version>9.2.0.Final</version>
         </dependency>
 
+        <!-- Source: https://mvnrepository.com/artifact/org.glassfish.expressly/expressly -->
         <dependency>
             <groupId>org.glassfish.expressly</groupId>
             <artifactId>expressly</artifactId>

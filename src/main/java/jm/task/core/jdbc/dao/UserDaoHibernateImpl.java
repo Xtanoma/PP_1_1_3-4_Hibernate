@@ -14,7 +14,6 @@ public class UserDaoHibernateImpl implements UserDao {
     private final SessionFactory sessionFactory = Util.getSessionFactory();
 
     public UserDaoHibernateImpl() {
-
     }
 
     @Override
@@ -22,7 +21,14 @@ public class UserDaoHibernateImpl implements UserDao {
         try (Session session = sessionFactory.openSession()) {
             Transaction tx = session.beginTransaction();
             try {
-                sessionFactory.getSchemaManager().create(true);
+                session.createNativeMutationQuery("""
+                                CREATE TABLE IF NOT EXISTS users_app (
+                                    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+                                    name VARCHAR(128) NOT NULL UNIQUE,
+                                    last_name VARCHAR(128),
+                                    age TINYINT, CHECK (age >= 0)
+                                )
+                        """).executeUpdate();
                 tx.commit();
             } catch (Exception e) {
                 if (tx.isActive()) {
@@ -35,10 +41,12 @@ public class UserDaoHibernateImpl implements UserDao {
 
     @Override
     public void dropUsersTable() {
-        try(Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             Transaction tx = session.beginTransaction();
             try {
-                sessionFactory.getSchemaManager().drop(true);
+                session.createNativeMutationQuery(
+                        "DROP TABLE IF EXISTS users_app"
+                ).executeUpdate();
                 tx.commit();
             } catch (Exception e) {
                 if (tx.isActive()) {
@@ -51,7 +59,7 @@ public class UserDaoHibernateImpl implements UserDao {
 
     @Override
     public void saveUser(String name, String lastName, byte age) {
-        try(Session session = sessionFactory.openSession()) {
+        try (Session session = sessionFactory.openSession()) {
             Transaction tx = session.beginTransaction();
             try {
                 User user = new User(name, lastName, age);
@@ -61,7 +69,7 @@ public class UserDaoHibernateImpl implements UserDao {
                 if (tx.isActive()) {
                     tx.rollback();
                 }
-                throw new RuntimeException("Ошибка saveUser: " + e.getMessage());
+                throw new RuntimeException("Ошибка saveUser: " + e);
             }
         }
     }
@@ -80,7 +88,7 @@ public class UserDaoHibernateImpl implements UserDao {
                 if (tx.isActive()) {
                     tx.rollback();
                 }
-                throw new RuntimeException("removeUserById: " + e.getMessage());
+                throw new RuntimeException("removeUserById: " + e);
             }
         }
     }
@@ -90,7 +98,7 @@ public class UserDaoHibernateImpl implements UserDao {
         try (Session session = sessionFactory.openSession()) {
             return session.createQuery("FROM User", User.class).list();
         } catch (Exception e) {
-            throw new RuntimeException("Ошибка getAllUsers: " + e.getMessage());
+            throw new RuntimeException("Ошибка getAllUsers: " + e);
         }
     }
 
@@ -105,7 +113,7 @@ public class UserDaoHibernateImpl implements UserDao {
                 if (tx.isActive()) {
                     tx.rollback();
                 }
-                throw new RuntimeException("Ошибка cleanUsersTable: ф" + e.getMessage());
+                throw new RuntimeException("Ошибка cleanUsersTable: ф" + e);
             }
         }
     }
