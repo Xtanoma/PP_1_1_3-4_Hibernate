@@ -6,7 +6,6 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 
-import java.sql.SQLException;
 import java.util.List;
 
 // Обработка всех исключений, связанных с работой с базой данных должна находиться в dao
@@ -20,19 +19,33 @@ public class UserDaoHibernateImpl implements UserDao {
 
     @Override
     public void createUsersTable() {
-        try {
-            sessionFactory.getSchemaManager().create(false);
-        } catch (Exception e) {
-            throw new RuntimeException("Ошибка createUsersTable: " + e.getMessage());
+        try (Session session = sessionFactory.openSession()) {
+            Transaction tx = session.beginTransaction();
+            try {
+                sessionFactory.getSchemaManager().create(true);
+                tx.commit();
+            } catch (Exception e) {
+                if (tx.isActive()) {
+                    tx.rollback();
+                }
+                throw new RuntimeException("Ошибка - createUsersTable: ", e);
+            }
         }
     }
 
     @Override
     public void dropUsersTable() {
-        try {
-                sessionFactory.getSchemaManager().drop(false);
-        } catch (Exception e) {
-            throw new RuntimeException("Ошибка dropUsersTable: " + e.getMessage());
+        try(Session session = sessionFactory.openSession()) {
+            Transaction tx = session.beginTransaction();
+            try {
+                sessionFactory.getSchemaManager().drop(true);
+                tx.commit();
+            } catch (Exception e) {
+                if (tx.isActive()) {
+                    tx.rollback();
+                }
+                throw new RuntimeException("Ошибка - dropUsersTable: ", e);
+            }
         }
     }
 
@@ -55,7 +68,7 @@ public class UserDaoHibernateImpl implements UserDao {
 
     @Override
     public void removeUserById(long id) {
-        try (Session session = sessionFactory.openSession()){
+        try (Session session = sessionFactory.openSession()) {
             Transaction tx = session.beginTransaction();
             try {
                 User user = session.find(User.class, id);
@@ -70,13 +83,11 @@ public class UserDaoHibernateImpl implements UserDao {
                 throw new RuntimeException("removeUserById: " + e.getMessage());
             }
         }
-
-
     }
 
     @Override
     public List<User> getAllUsers() {
-        try (Session session = sessionFactory.openSession()){
+        try (Session session = sessionFactory.openSession()) {
             return session.createQuery("FROM User", User.class).list();
         } catch (Exception e) {
             throw new RuntimeException("Ошибка getAllUsers: " + e.getMessage());

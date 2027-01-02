@@ -1,7 +1,5 @@
 package jm.task.core.jdbc.util;
 
-
-import jm.task.core.jdbc.model.User;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
@@ -11,13 +9,12 @@ public class Util {
 
     static {
         Configuration cfg = new Configuration();
-        cfg.configure("hibernate.cfg.xml"); // Сначала грузим XML что бы не перезаписались остальныые настройки
+        cfg.configure("hibernate.cfg.xml"); // Сначала грузим основной конфиг
 
+        // Затем через setProperty перезаписываем конфиг, с добавлением коннектов PropertiesUtil.get
         cfg.setProperty("hibernate.connection.url", PropertiesUtil.get("db.url"));
         cfg.setProperty("hibernate.connection.username", PropertiesUtil.get("db.username"));
         cfg.setProperty("hibernate.connection.password", PropertiesUtil.get("db.password"));
-
-        cfg.addAnnotatedClass(User.class);
 
         SESSION_FACTORY = cfg.buildSessionFactory();
     }

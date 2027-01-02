@@ -16,13 +16,12 @@ public class UserServiceTest {
     private final String testLastName = "Ivanov";
     private final byte testAge = 5;
 
-    // Тестовый метод для проверки коннекта
+    // Добавил тестовый метод для проверки коннекта
     @Test
     public void getJdbcConnection() {
         SessionFactory sessionFactory = Util.getSessionFactory();
 
         try (Session session = sessionFactory.openSession()) {
-            // Извлекаем JDBC Connection из Session и выполняем проверочный запрос
             session.doWork(connection -> {
                 try (Statement stmt = connection.createStatement()) {
                     stmt.execute("SELECT 1");

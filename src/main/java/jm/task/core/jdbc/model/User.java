@@ -1,12 +1,7 @@
 package jm.task.core.jdbc.model;
 
 import jakarta.persistence.*;
-
-// Это старые импорты для хибера старше версии 7.0.0
-//import javax.persistence.Column;
-//import javax.persistence.Entity;
-//import javax.persistence.Id;
-//import javax.persistence.Table;
+import jakarta.validation.constraints.Min;
 
 @Entity
 @Table(name = "users") // Задаём название таблицы для сущностей
@@ -18,10 +13,11 @@ public class User {
     @Column(nullable = false, unique = true, length = 128)
     private String name;
 
-    @Column //FIXME - дописать
+    @Column(length = 128)
     private String lastName;
 
-    @Column //FIXME - дописать
+    @Column()
+    @Min(value = 0, message = "Возраст не может быть отрицательным!")
     private Byte age;
 
     public User() {
@@ -29,13 +25,13 @@ public class User {
 
     public User(String name, String lastName, Byte age) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("name не может быть null или пустым!");
+            throw new IllegalArgumentException("name - не может быть null или пустым.");
         }
-        if (lastName == null || lastName.isBlank()){
-            throw new IllegalArgumentException("lastName не может быть null или пустым!");
+        if (lastName == null || lastName.isBlank()) {
+            throw new IllegalArgumentException("lastName - не может быть null или пустым.");
         }
         if (age < 0) {
-            throw new IllegalArgumentException("age не может быть отрицательным");
+            throw new IllegalArgumentException("age - не может быть отрицательным.");
         }
         this.name = name;
         this.lastName = lastName;
@@ -48,7 +44,7 @@ public class User {
 
     public void setId(Long id) {
         if (id < 0) {
-            throw new IllegalArgumentException("id не может быть отрицательным");
+            throw new IllegalArgumentException("id - не может быть отрицательным.");
         }
         this.id = id;
     }
@@ -59,7 +55,7 @@ public class User {
 
     public void setName(String name) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("name не может быть null или пустым!");
+            throw new IllegalArgumentException("name - не может быть null или пустым.");
         }
         this.name = name;
     }
@@ -69,8 +65,8 @@ public class User {
     }
 
     public void setLastName(String lastName) {
-        if (lastName == null || lastName.isBlank()){
-            throw new IllegalArgumentException("lastName не может быть null или пустым!");
+        if (lastName == null || lastName.isBlank()) {
+            throw new IllegalArgumentException("lastName - не может быть null или пустым.");
         }
         this.lastName = lastName;
     }
@@ -80,6 +76,9 @@ public class User {
     }
 
     public void setAge(Byte age) {
+        if (age < 0) {
+            throw new IllegalArgumentException("age - не может быть отрицательным.");
+        }
         this.age = age;
     }
 }
